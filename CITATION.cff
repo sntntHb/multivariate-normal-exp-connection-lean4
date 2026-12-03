@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software or proof, please cite it using the metadata from this file."
+title: "Negative Resolution of Inoguchi's Problem 3 (arXiv:2509.06989v1): Multivariate Normal Statistical Lie Groups"
+authors:
+  - alias: "sntntHb"
+repository-code: "https://github.com/sntntHb/multivariate-normal-exp-connection-lean4"
+license: MIT
+date-released: "2026-12-03"
+keywords:
+  - "information geometry"
+  - "statistical Lie group"
+  - "multivariate normal distribution"
+  - "exponential connection"
+  - "Lean 4"
+  - "ARXC-30086"

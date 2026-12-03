@@ -1,0 +1,21 @@
+{
+  "title": "Negative Resolution of Inoguchi's Problem 3 (arXiv:2509.06989v1): Non-Existence of Left-Invariant Semi-Riemannian Metrics Compatible with the Exponential and Alpha-Connections on Multivariate Normal Statistical Lie Groups",
+  "description": "Complete negative resolution of Jun-ichi Inoguchi's Problem 3 from Section 1 of Open problems in information geometry: a discussion at FDIG 2025 (arXiv:2509.06989v1): for every dimension n >= 1 and every real alpha != 0, no left-invariant semi-Riemannian metric on the statistical Lie group N_n of multivariate normal distributions has Levi-Civita connection equal to the exponential connection nabla^(e) or any alpha-connection nabla^(alpha). Includes standalone LaTeX manuscript, pure Lean 4 v4.36.0 formalization (2,499 lines, zero external imports), and pure-stdlib Python rational verification.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "keywords": [
+    "information geometry",
+    "statistical Lie group",
+    "multivariate normal distribution",
+    "exponential connection",
+    "semi-Riemannian metric",
+    "Lean 4",
+    "formal verification",
+    "ARXC-30086"
+  ]
+}

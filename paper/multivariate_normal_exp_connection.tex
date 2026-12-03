@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Ncal}{\mathcal{N}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\lalg}{\mathfrak{l}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+
+\title{Negative Resolution of Inoguchi's Problem 3 (\texttt{arXiv:2509.06989v1}):\\
+Multivariate Normal Statistical Lie Groups Possess No Left-Invariant Semi-Riemannian Metric Compatible with the Exponential Connection}
+\author{sntntHb}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve in the negative Problem~3 posed by Jun-ichi Inoguchi in Section~1 of \emph{Open problems in information geometry: a discussion at FDIG 2025} (\texttt{arXiv:2509.06989v1}). On the solvable statistical Lie group $\Ncal_n = \R^n \rtimes L_n^+$ of $n$-variate normal distributions parameterized via Cholesky factorization $\Sigma = L L^\top$, we prove that for every dimension $n \ge 1$ and every nonzero real $\alpha \ne 0$, there exists no left-invariant semi-Riemannian metric $h$ on $\Ncal_n$ whose Levi-Civita connection coincides with the $\alpha$-connection $\nabla^{(\alpha)}$ (in particular, neither the exponential connection $\nabla^{(e)} = \nabla^{(1)}$ nor the mixture connection $\nabla^{(m)} = \nabla^{(-1)}$). Along the distinguished scaling generator $X_0 = (0, I_n) \in \g_n$, the Koszul Fisher Levi-Civita operator $\nabla^{(0)}_{X_0}$ vanishes identically, whereas $\nabla^{(\alpha)}_{X_0}(v, M) = (-\alpha v, -2\alpha M)$ has nonzero trace $-\alpha n(n+2)$ and forces all four blocks of any $\nabla^{(\alpha)}$-compatible left-invariant bilinear form $h$ to vanish via factors $-2\alpha, -3\alpha, -4\alpha$. The full proof is formalized without external dependencies in pure Lean 4 (\texttt{v4.36.0}, 2,499 lines) and cross-verified over $\Q$ in pure Python.
+\end{abstract}
+
+\section{Problem Statement and Prior-Art Audit}
+
+Problem~3 of Section~1 (Jun-ichi Inoguchi, communicated by Hiroshi Matsuzoe) in \cite{FDIG25} asks:
+\begin{quote}
+\emph{Let $\mathcal{N}$ be the statistical Lie group of multivariate normal distributions \cite{KO25}. Are there any left invariant semi-Riemannian metrics on $\mathcal{N}$ whose Levi-Civita connection is the exponential connection? Note that the answer is no for the statistical Lie group of univariate normal distributions \cite{Ino24}.}
+\end{quote}
+
+A systematic audit of the 2024--2026 information geometry literature confirms that the multivariate question ($n \ge 2$) remained open prior to this work: Inoguchi \cite{Ino24} resolved only the $2$-dimensional univariate group $\Ncal_1$; Kobayashi and Ohno \cite{KO25} equipped $\Ncal_n$ with left-invariant $\alpha$-connections via Cholesky coordinates without deciding metrizability of $\nabla^{(e)}$; Inoguchi and Ohno \cite{IO25} treated general homogeneous statistical manifolds; Kobayashi, Ohno, Okuda, and Tamaru (2025/2026) analyzed moduli spaces of Fisher-compatible connections on $\Ncal_1$ and centered Gaussian models (\texttt{arXiv:2605.30300}). Neither solved Problem~3 for $\Ncal_n$ ($n \ge 2$).
+
+\begin{theorem}[Negative Resolution of Inoguchi's Problem 3]\label{thm:main}
+For every dimension $n \ge 1$ and every real $\alpha \ne 0$, there exists \textbf{no} left-invariant semi-Riemannian metric $h$ on the statistical Lie group $\Ncal_n$ whose Levi-Civita connection is $\nabla^{(\alpha)}$. In particular, the exponential connection $\nabla^{(e)} = \nabla^{(1)}$ and the mixture connection $\nabla^{(m)} = \nabla^{(-1)}$ cannot be the Levi-Civita connection of any left-invariant semi-Riemannian metric on $\Ncal_n$. The same conclusion holds verbatim for lower-triangular covariance ($\Sigma = LL^\top$), upper-triangular covariance ($\Sigma = UU^\top$), and lower-triangular precision ($\Sigma^{-1} = LL^\top$).
+\end{theorem}
+
+\section{Lie Group Structure and Exact Connection Formulas}
+
+Identify $\Ncal_n \cong \R^n \rtimes L_n^+$ via unique Cholesky decomposition $\Sigma = L L^\top$ ($L \in L_n^+$ lower-triangular with positive diagonal), with multiplication $(\mu_1, L_1) \cdot (\mu_2, L_2) = (\mu_1 + L_1\mu_2, L_1 L_2)$ and identity $e = (0, I_n)$. Its Lie algebra $\g_n = \R^n \rtimes \lalg_n$ ($\dim \g_n = n + \frac{n(n+1)}{2}$, where $\lalg_n$ denotes lower-triangular $n \times n$ matrices) carries the bracket
+\[
+[(v_1, M_1), (v_2, M_2)] = (M_1 v_2 - M_2 v_1,\; M_1 M_2 - M_2 M_1).
+\]
+For $X_i = (v_i, M_i) \in \g_n$, set $S_i := M_i + M_i^\top \in \Sym_n(\R)$, and let $\pi_t : \Sym_n(\R) \to \lalg_n$ be the linear inverse of $M \mapsto M + M^\top$, given by $(\pi_t(S))_{ij} = 0$ ($i < j$), $\frac{1}{2}S_{ii}$ ($i = j$), and $S_{ij}$ ($i > j$). Computing the second and third moments of the Gaussian log-likelihood score at $(0, I_n)$ yields:
+\begin{align*}
+g^F(X_1, X_2) &= \langle v_1, v_2 \rangle + \tfrac{1}{2}\tr(S_1 S_2), \\
+C(X_1, X_2, X_3) &= \langle v_1, S_2 v_3 \rangle + \langle v_2, S_3 v_1 \rangle + \langle v_3, S_1 v_2 \rangle + \tr(S_1 S_2 S_3), \\
+\nabla^{(e)}_{X_1} X_2 &= \Bigl(-M_1^\top v_2 - S_2 v_1,\; -\pi_t\bigl(M_1^\top S_2 + S_2 M_1\bigr)\Bigr).
+\end{align*}
+Since left translation acts affinely on the natural parameters $(\Sigma^{-1}\mu, -\frac{1}{2}\Sigma^{-1})$ with constant Jacobian determinant $|\det L_0|^{-1}$, the metric $g^F$, the totally symmetric Amari--Chentsov cubic tensor $C$, the Fisher Levi-Civita connection $\nabla^{(0)}$, $\nabla^{(e)}$, and every $\nabla^{(\alpha)} = (1 - \alpha)\nabla^{(0)} + \alpha \nabla^{(e)}$ are left-invariant. Direct algebraic verification confirms $\nabla^{(e)}_{X_1} X_2 - \nabla^{(e)}_{X_2} X_1 = [X_1, X_2]$ and $g^F(\nabla^{(0)}_{X_1} X_2 - \nabla^{(e)}_{X_1} X_2, X_3) = \frac{1}{2}C(X_1, X_2, X_3)$.
+
+\section{Scaling Generator Obstruction}
+
+Let $X_0 := (0, I_n) \in \g_n$ ($X_0 \ne 0$ for all $n \ge 1$), so $S_0 = 2 I_n$.
+
+\begin{lemma}[Vanishing of $\nabla^{(0)}_{X_0}$]\label{lem:koszulX0}
+For every $Y = (v, M) \in \g_n$, $\nabla^{(0)}_{X_0} Y = 0$.
+\end{lemma}
+\begin{proof}
+Write $Y = (v_2, M_2)$ and $Z = (v_3, M_3) \in \g_n$. By left-invariant Koszul identity,
+\[
+2 g^F(\nabla^{(0)}_{X_0} Y, Z) = g^F([X_0, Y], Z) - g^F([Y, Z], X_0) + g^F([Z, X_0], Y).
+\]
+Here $[X_0, Y] = (v_2, 0)$ and $[Z, X_0] = (-v_3, 0)$, so $g^F([X_0, Y], Z) + g^F([Z, X_0], Y) = \langle v_2, v_3\rangle - \langle v_3, v_2\rangle = 0$. Meanwhile, $[Y, Z] = (M_2 v_3 - M_3 v_2, [M_2, M_3])$, so
+\[
+g^F([Y, Z], X_0) = \tfrac{1}{2}\tr\bigl(([M_2, M_3] + [M_2, M_3]^\top)(2 I_n)\bigr) = 2 \tr([M_2, M_3]) = 0.
+\]
+Non-degeneracy of $g^F$ yields $\nabla^{(0)}_{X_0} Y = 0$.
+\end{proof}
+
+\begin{lemma}[Diagonal Action of $\nabla^{(\alpha)}_{X_0}$]\label{lem:specX0}
+For every $Y = (v, M) \in \g_n$ and every $\alpha \in \R$,
+\[
+\nabla^{(e)}_{X_0}(v, M) = (-v, -2M), \qquad \nabla^{(\alpha)}_{X_0}(v, M) = (-\alpha v, -2\alpha M).
+\]
+In particular, $\tr(\nabla^{(\alpha)}_{X_0}) = -\alpha n - 2\alpha \frac{n(n+1)}{2} = -\alpha n(n+2) \ne 0$ whenever $n \ge 1$ and $\alpha \ne 0$.
+\end{lemma}
+\begin{proof}
+With $X_1 = (0, I_n)$ and $X_2 = (v, M)$, we have $\nabla^{(e)}_{X_0}(v, M) = (-I_n v, -\pi_t(S + S)) = (-v, -2M)$ since $\pi_t(S) = M$. Combining with Lemma~\ref{lem:koszulX0} gives $\nabla^{(\alpha)}_{X_0}(v, M) = (-\alpha v, -2\alpha M)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $h$ is a left-invariant semi-Riemannian metric on $\Ncal_n$ whose Levi-Civita connection is $\nabla^{(\alpha)}$ ($\alpha \ne 0$). Metric compatibility at $e = (0, I_n)$ evaluated along $X = X_0$ requires
+\[
+h(\nabla^{(\alpha)}_{X_0} Y, Z) + h(Y, \nabla^{(\alpha)}_{X_0} Z) = 0 \qquad \text{for all } Y, Z \in \g_n.
+\]
+Decomposing $\g_n = \R^n \oplus \lalg_n$ and applying Lemma~\ref{lem:specX0}:
+\begin{align*}
+Y = (v_1, 0),\, Z = (v_2, 0) &\implies -2\alpha\, h((v_1, 0), (v_2, 0)) = 0, \\
+Y = (v_1, 0),\, Z = (0, M_2) &\implies -3\alpha\, h((v_1, 0), (0, M_2)) = 0, \\
+Y = (0, M_1),\, Z = (v_2, 0) &\implies -3\alpha\, h((0, M_1), (v_2, 0)) = 0, \\
+Y = (0, M_1),\, Z = (0, M_2) &\implies -4\alpha\, h((0, M_1), (0, M_2)) = 0.
+\end{align*}
+Because $\alpha \ne 0$ and the underlying field has characteristic $0$, bilinearity forces $h(Y, Z) = 0$ identically for all $Y, Z \in \g_n$. Since $n \ge 1$, $X_0 = (0, I_n) \ne 0$ satisfies $h(X_0, Z) = 0$ for every $Z$, contradicting non-degeneracy of $h$. The same eigenspace decomposition gives $\nabla^{(e)}_{X_0}(v, M) = (-v, -2M)$ for upper-triangular covariance $\Sigma = UU^\top$ and $\nabla^{(e)}_{X_0}(v, M) = (+v, +2M)$ for lower-triangular precision $\Sigma^{-1} = LL^\top$, yielding identical contradictions for every $n \ge 1$ and $\alpha \ne 0$.
+\end{proof}
+
+\section{Formal Verification}
+\begin{enumerate}
+\item \textbf{Pure Lean 4 (\texttt{v4.36.0}):} \texttt{MultivariateNormalNoLeftInvariantMetric.lean} (2,499 lines, zero external imports) formalizes arbitrary ordered fields, matrix trace identities, the semi-direct Lie algebra $\g_n = F^n \rtimes \lalg_n$ including the Jacobi identity, Lemma~\ref{lem:koszulX0}, total symmetry of $C$, Lemma~\ref{lem:specX0}, Theorem~\ref{thm:main}, and a concrete quotient construction of $\Q$. All 9 checked declarations depend strictly on \texttt{[propext, Quot.sound]}.
+\item \textbf{Pure Python verifier:} \texttt{verify\_all.py} (652 lines, stdlib only) performs exact rational checks for $n = 1, 2, 3, 4$ (and upper-triangular covariance / lower-triangular precision for $n = 1, 2, 3$), including RREF solves confirming the $\nabla^{(\alpha)}$-compatible bilinear form subspace has dimension $0$ for $\alpha \in \{1, -1, 2, 1/2\}$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{FDIG25}
+T.~Sei and H.~Matsuzoe (eds.),
+\emph{Open problems in information geometry: a discussion at FDIG 2025},
+\texttt{arXiv:2509.06989v1} (2025), Section~1, Problem~3 (Jun-ichi Inoguchi).
+
+\bibitem{Ino24}
+J.~Inoguchi,
+\emph{On the statistical Lie groups of normal distributions},
+Inf.\ Geom.\ \textbf{7} (2024), no.~2, 441--447.
+
+\bibitem{KO25}
+S.-P.~Kobayashi and Y.~Ohno,
+\emph{A characterization of the $\alpha$-connections on the statistical manifold of multivariate normal distributions},
+Osaka J.\ Math.\ \textbf{62} (2025), no.~2, 329--349, \texttt{arXiv:2302.07471}.
+
+\bibitem{IO25}
+J.~Inoguchi and Y.~Ohno,
+\emph{Homogeneous statistical manifolds},
+Inf.\ Geom.\ (2025), \texttt{arXiv:2408.01647}.
+\end{thebibliography}
+
+\end{document}
