@@ -2,6 +2,7 @@
 
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![unsolved-science PR #4153](https://img.shields.io/badge/unsolved--science-PR%20%234153-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4153)
 
 This repository resolves **Problem 3** of **Section 1** (Jun-ichi Inoguchi, communicated by Hiroshi Matsuzoe) in *Open problems in information geometry: a discussion at FDIG 2025* ([arXiv:2509.06989v1](https://arxiv.org/abs/2509.06989v1)):
 
