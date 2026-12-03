@@ -1,5 +1,7 @@
 # Multivariate Normal Statistical Lie Groups: Non-Existence of Left-Invariant Semi-Riemannian Metrics for Exponential and $\alpha$-Connections (`ARXC-30086`, Inoguchi Problem 3)
 
+[![Verify Lean 4](https://github.com/sntntHb/multivariate-normal-exp-connection-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/multivariate-normal-exp-connection-lean4/actions/workflows/verify.yml)
+
 [![Lean 4](https://img.shields.io/badge/Lean-4.36.0-blue.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![unsolved-science PR #4153](https://img.shields.io/badge/unsolved--science-PR%20%234153-purple.svg)](https://github.com/Okidoki9903/unsolved-science/pull/4153)
